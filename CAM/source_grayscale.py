@@ -3,8 +3,6 @@ import cv2
 import websockets
 import base64
 import json
-from threading import Thread
-import numpy as np
 
 class CameraStreamer:
     def __init__(self, cam_idx, port, width=320, height=240, quality=50):

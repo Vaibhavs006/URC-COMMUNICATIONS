@@ -2,7 +2,6 @@ import cv2
 import asyncio
 import websockets
 import base64
-import numpy as np
 
 cap = cv2.VideoCapture(3)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
