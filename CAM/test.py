@@ -28,7 +28,6 @@ async def receive_cam1():
             frame1 = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
 
 async def display():
-    global frame0, frame1
     while True:
         if frame0 is not None and frame1 is not None:
             combined = np.hstack((frame0, frame1))  # side-by-side layout

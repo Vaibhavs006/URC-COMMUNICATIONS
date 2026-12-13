@@ -16,7 +16,6 @@ from dataclasses import dataclass
 from datetime import datetime
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 import threading
-import os
 
 # Configure logging
 logging.basicConfig(
@@ -645,13 +644,14 @@ async def main():
     ]
     
     # Start WebSocket servers
-    ws_servers = await start_websocket_servers()
+    # Keep the servers alive for the process lifetime; the handles are not needed.
+    await start_websocket_servers()
     
     logger.info("=" * 70)
-    logger.info(f"🎥 WebSocket servers started (cameras on ports 9001-9007)")
+    logger.info("🎥 WebSocket servers started (cameras on ports 9001-9007)")
     logger.info(f"🌐 HTTP UI available at: http://<jetson-ip>:{HTTP_SERVER_PORT}")
-    logger.info(f"📊 Health check endpoint: ws://<jetson-ip>:9000")
-    logger.info(f"🎨 COLOR MODE: All cameras will display in color")
+    logger.info("📊 Health check endpoint: ws://<jetson-ip>:9000")
+    logger.info("🎨 COLOR MODE: All cameras will display in color")
     logger.info("=" * 70)
     logger.info("Waiting for camera connections...")
     

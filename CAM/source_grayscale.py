@@ -3,8 +3,6 @@ import cv2
 import websockets
 import base64
 import json
-from threading import Thread
-import numpy as np
 
 class CameraStreamer:
     def __init__(self, cam_idx, port, width=320, height=240, quality=50):
@@ -18,7 +16,7 @@ class CameraStreamer:
         self.running = False
 
     def init_camera(self):
-         """Initialize camera capture"""
+        """Initialize camera capture"""
         self.cap = cv2.VideoCapture(self.cam_idx)
         if not self.cap.isOpened():
             print(f"Error: Cannot open camera {self.cam_idx}")
@@ -37,7 +35,8 @@ class CameraStreamer:
 
         # Encode as JPEG with quality reduction
         encode_param = [int(cv2.IMWRITE_JPEG_QUALITY), self.quality]
-        _, buffer = cv2.imencode('.jpg', gray, encode_param) 
+        _, buffer = cv2.imencode('.jpg', gray, encode_param)
+
         # Convert to base64
         jpg_as_text = base64.b64encode(buffer).decode('utf-8')
         return jpg_as_text
@@ -50,7 +49,7 @@ class CameraStreamer:
             await websocket.wait_closed()
         finally:
             self.clients.remove(websocket)
-            print(f"Camera {self.cam_idx}: Client disconnected from port {self.>
+            print(f"Camera {self.cam_idx}: Client disconnected from port {self.port}")
     
     async def broadcast_frames(self):
         """Capture and broadcast frames to all connected clients"""
@@ -60,6 +59,7 @@ class CameraStreamer:
                 if ret:
                     # Process frame
                     encoded_frame = self.process_frame(frame)
+
                     # Broadcast to all clients
                     if self.clients:
                         message = json.dumps({
@@ -77,7 +77,8 @@ class CameraStreamer:
 
                         # Remove closed connections
                         self.clients -= websockets_to_remove
-                    # Small delay to control frame rate (~30 FPS)
+
+                # Small delay to control frame rate (~30 FPS)
                 await asyncio.sleep(0.033)
             else:
                 await asyncio.sleep(0.1)
@@ -90,19 +91,22 @@ class CameraStreamer:
             return
 
         async with websockets.serve(self.handler, "0.0.0.0", self.port):
-            print(f"Camera {self.cam_idx} streaming on ws://localhost:{self.por>
+            print(f"Camera {self.cam_idx} streaming on ws://localhost:{self.port}")
 
             # Start broadcasting frames
             await self.broadcast_frames()
     
     def cleanup(self):
         """Release camera resources"""
+        self.running = False
+        if self.cap:
+            self.cap.release()
 
-  async def main():
+async def main():
     """Run both camera streamers concurrently"""
     # Create streamers for camera 0 and 2
-    streamer0 = CameraStreamer(cam_idx=0, port=8765, width=320, height=240, qua>
-    streamer2 = CameraStreamer(cam_idx=2, port=8766, width=320, height=240, qua>
+    streamer0 = CameraStreamer(cam_idx=0, port=8765, width=320, height=240, quality=50)
+    streamer2 = CameraStreamer(cam_idx=2, port=8766, width=320, height=240, quality=50)
     
     try:
         # Run both servers concurrently
@@ -118,3 +122,10 @@ class CameraStreamer:
         cv2.destroyAllWindows()
 
 if __name__ == "__main__":
+    print("Starting multi-camera WebSocket streaming server...")
+    print("Camera 0: ws://localhost:8765")
+    print("Camera 2: ws://localhost:8766")
+    print("Press Ctrl+C to stop")
+    
+    asyncio.run(main())
+

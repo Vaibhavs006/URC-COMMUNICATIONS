@@ -3,8 +3,6 @@ import cv2
 import websockets
 import base64
 import json
-from threading import Thread
-import numpy as np
 
 class CameraStreamer:
     def __init__(self, cam_idx, port, width=320, height=240, quality=50):
@@ -45,7 +43,7 @@ class CameraStreamer:
     
     async def handler(self, websocket):
         """Handle WebSocket connections"""
-       self.clients.add(websocket)
+        self.clients.add(websocket)
         print(f"Camera {self.cam_idx}: Client connected on port {self.port}")
         try:
             await websocket.wait_closed()
@@ -89,7 +87,7 @@ class CameraStreamer:
         """Start WebSocket server"""
         self.running = True
 
-         if not self.init_camera():
+        if not self.init_camera():
             return
 
         async with websockets.serve(self.handler, "0.0.0.0", self.port):
