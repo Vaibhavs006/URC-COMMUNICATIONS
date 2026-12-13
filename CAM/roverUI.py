@@ -644,7 +644,8 @@ async def main():
     ]
     
     # Start WebSocket servers
-    ws_servers = await start_websocket_servers()
+    # Keep the servers alive for the process lifetime; the handles are not needed.
+    await start_websocket_servers()
     
     logger.info("=" * 70)
     logger.info(f"🎥 WebSocket servers started (cameras on ports 9001-9007)")
