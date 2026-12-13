@@ -218,7 +218,7 @@ Our communications system directly supports these critical missions:
 
 ## ✨ Key Features
 
-### 1. Multi-Camera Streaming (`source cam color.py`, `RoverCam.py`)
+### 1. Multi-Camera Streaming (`source_cam_color.py`, `RoverCam.py`)
 
 **Architecture:**
 ```python
@@ -333,8 +333,8 @@ URC-COMMUNICATIONS/
 ├── RoverCam.py                        # Multi-cam sender (grayscale, cams 0 & 2)
 │
 ├── CAM/                               # Camera streaming modules
-│   ├── source cam color.py            # ⭐ Primary sender (color, 5 cams)
-│   ├── source Grayscale .py           # Grayscale variant
+│   ├── source_cam_color.py            # ⭐ Primary sender (color, 5 cams)
+│   ├── source_grayscale.py           # Grayscale variant
 │   │
 │   ├── webcam1.py                     # Single-cam sender (port 8765, cam 1)
 │   ├── webcam2.py                     # Single-cam sender (port 8766, cam 2)
@@ -582,7 +582,7 @@ ssh rover@192.168.0.5
 cd ~/URC-COMMUNICATIONS/CAM
 
 # Launch primary sender (color mode, 5 cameras)
-python3 "source cam color.py"
+python3 "source_cam_color.py"
 
 # Expected output:
 # Camera 0 initialized: Front View
@@ -686,7 +686,7 @@ ls -l /dev/video*
 ### Customizing Camera Settings
 
 ```python
-# Edit source cam color.py
+# Edit source_cam_color.py
 
 # Change resolution
 class CameraStreamer:
@@ -949,7 +949,7 @@ Failed to connect to 192.168.0.5:8765
 **Solutions:**
 ```bash
 # On Jetson: Verify sender is running
-ps aux | grep "source cam color.py"
+ps aux | grep "source_cam_color.py"
 
 # Check listening ports
 sudo netstat -tuln | grep 876[5-9]
