@@ -16,7 +16,6 @@ from dataclasses import dataclass
 from datetime import datetime
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 import threading
-import os
 
 # Configure logging
 logging.basicConfig(
